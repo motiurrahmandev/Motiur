@@ -1,12 +1,25 @@
 // all projects
 
+export type Project = {
+  id: number;
+  slug: string;
+  title: string;
+  category: string;
+  image: string;
+  description: string;
+  role: string;
+  year: string;
+  duration: string;
+  stack: string[];
+  liveUrl: string;
+  githubUrl: string;
+  results: { value: string; label: string }[];
+  projectContent: { id: number; badge: string; title: string; description: string }[];
+  process: string[];
+  gallery?: { src: string; alt: string; caption?: string }[];
+};
 
-
-
-
-
-
-export const projects = [
+export const projects: Project[] = [
 
 
 {
@@ -505,7 +518,6 @@ export const faqs = [
 
 
 
-export type Project = (typeof projects)[number];
 export type Service = (typeof services)[number];
 export type ProcessStep = (typeof process)[number];
 export type Faq = (typeof faqs)[number];
