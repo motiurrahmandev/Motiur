@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Motiur Rahman — Portfolio
 
-## Getting Started
+A personal portfolio for Motiur Rahman, a WordPress and frontend developer based in Bangladesh. The site presents selected projects, services, articles, and a contact form.
 
-First, run the development server:
+## Features
+
+- Responsive homepage with an introduction, about section, selected projects, services, process, FAQs, and articles
+- Project listing and individual case-study pages
+- Blog listing and individual article pages
+- Contact page with a project inquiry form
+- Search and social metadata, sitemap, robots file, and structured data
+- Smooth scrolling and animated page elements
+- Profile photo used as the site favicon
+
+## Built with
+
+- Next.js 16 (App Router) and React 19
+- TypeScript
+- Tailwind CSS 4
+- GSAP and Lenis for animation and smooth scrolling
+- Web3Forms for contact form submissions
+
+## Getting started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create `.env.local` from `.env.example` and set the values described below. Then start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public site URL without a trailing slash. Used for canonical URLs, Open Graph metadata, structured data, and the sitemap. |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Web3Forms access key used to deliver contact form submissions. |
 
-## Learn More
+Both variables are documented in `.env.example`. The site URL defaults to `http://localhost:3000` when it is not set. Configure both variables in your hosting provider for production.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/                 App Router pages and route metadata
+  about/             About page
+  blogs/             Blog listing and article pages
+  contact/           Contact page
+  projects/          Project listing and case studies
+components/          Shared page sections and UI components
+data/
+  blogs.ts           Blog article content
+  data.ts            Project and FAQ content
+lib/
+  site.ts            Site identity, navigation, URLs, and contact details
+  seo.ts             Reusable SEO metadata and structured data
+public/              Profile photo and project images
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Update the site name, description, contact details, and navigation in `lib/site.ts`. Project and FAQ content lives in `data/data.ts`; article content lives in `data/blogs.ts`. Add or replace image assets in `public/` and reference them from the corresponding content.
 
-## Deploy on Vercel
+## Available commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Deploy as a Next.js application. Set `NEXT_PUBLIC_SITE_URL` to the production domain and configure `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` in the hosting environment before building.
